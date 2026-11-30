@@ -1,8 +1,7 @@
 <?php
 
-namespace FewFar\Sitekit\MonkeyPatch;
+namespace FewFar\Sitekit\Statamic;
 
-use Statamic\Statamic;
 use Statamic\Facades\Entry;
 
 class Entries extends \Statamic\Fieldtypes\Entries

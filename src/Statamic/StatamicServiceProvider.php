@@ -1,12 +1,11 @@
 <?php
 
-namespace FewFar\Sitekit\MonkeyPatch;
+namespace FewFar\Sitekit\Statamic;
 
 use Illuminate\Support\Facades;
 use Illuminate\Support\ServiceProvider;
-use Statamic\Statamic;
 
-class MonkeyPatchServiceProvider extends ServiceProvider
+class StatamicServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.

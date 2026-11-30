@@ -1,6 +1,29 @@
 <?php
 
 return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Package Service Providers
+    |--------------------------------------------------------------------------
+    |
+    | Here you configure which service providers are loaded when the Sitekit
+    | is registered. You’ll rarely need to do this, with the exception of
+    | CmsServiceProvider which is almost always overriden for the app.
+    |
+    */
+    'providers' => [
+        'analytics'    => \FewFar\Sitekit\Analytics\AnalyticsServiceProvider::class,
+        'cms'          => \FewFar\Sitekit\Cms\CmsServiceProvider::class,
+        'forms'        => \FewFar\Sitekit\Forms\FormsServiceProvider::class,
+        'imaging'      => \FewFar\Sitekit\Imaging\ImagingServiceProvider::class,
+        'redirects'    => \FewFar\Sitekit\Redirects\RedirectServiceProvider::class,
+        'social_share' => \FewFar\Sitekit\SocialShare\SocialShareServiceProvider::class,
+        'statamic'     => \FewFar\Sitekit\Statamic\StatamicServiceProvider::class,
+        'support'      => \FewFar\Sitekit\Support\SupportServiceProvider::class,
+        'view_models'  => \FewFar\Sitekit\ViewModels\ViewModelsServiceProvider::class,
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Social Share image generation
@@ -33,5 +56,7 @@ return [
             'expiry_seconds' => env('SITEKIT_SOCIAL_SHARE_LOCK_EXPIRE', 61),
             'block_seconds' => env('SITEKIT_SOCIAL_SHARE_LOCK_BLOCK', 10),
         ],
+
     ],
+
 ];

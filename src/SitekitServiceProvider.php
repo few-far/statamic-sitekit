@@ -2,7 +2,6 @@
 
 namespace FewFar\Sitekit;
 
-use FewFar\Sitekit\Cms\CmsServiceProvider;
 use Illuminate\Support\ServiceProvider;
 
 class SitekitServiceProvider extends ServiceProvider
@@ -15,7 +14,10 @@ class SitekitServiceProvider extends ServiceProvider
     public function register()
     {
         $this->registerConfig();
-        $this->registerServiceProviders();
+
+        $this->app->booting(function () {
+            $this->registerServiceProviders();
+        });
     }
 
     public function registerConfig()
@@ -25,14 +27,10 @@ class SitekitServiceProvider extends ServiceProvider
 
     public function registerServiceProviders()
     {
-        $this->app->register(MonkeyPatch\MonkeyPatchServiceProvider::class);
-        $this->app->register(Redirects\RedirectServiceProvider::class);
-        $this->app->register(Forms\FormsServiceProvider::class);
-        $this->app->register(Analytics\AnalyticsServiceProvider::class);
-        $this->app->register(ViewModels\ViewModelsServiceProvider::class);
-        $this->app->register(Imaging\ImagingServiceProvider::class);
-        $this->app->register(Support\SupportServiceProvider::class);
-        $this->app->register(CmsServiceProvider::class);
-        $this->app->register(SocialShare\SocialShareServiceProvider::class);
+        foreach (config('sitekit.providers', []) as $provider) {
+            $this->app->register(
+                $this->app->make($provider, [ 'app' => $this->app ])
+            );
+        }
     }
 }

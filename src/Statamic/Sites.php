@@ -1,6 +1,6 @@
 <?php
 
-namespace FewFar\Sitekit\MonkeyPatch;
+namespace FewFar\Sitekit\Statamic;
 
 use Statamic\Eloquent\Sites\Sites as BaseSites;
 
