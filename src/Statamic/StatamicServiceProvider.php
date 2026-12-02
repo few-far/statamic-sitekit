@@ -14,8 +14,8 @@ class StatamicServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        // No need to use this method as cannot guarentee order of executions between this and
-        // Statamic and the Statamic Eloquent Driver.
+        $this->app->bind(\Statamic\Sites\Sites::class, Sites::class);
+        // $this->app->bind(\Statamic\Fieldtypes\Entries::class, Entries::class);
     }
 
     /**
@@ -25,9 +25,6 @@ class StatamicServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->bind(\Statamic\Sites\Sites::class, Sites::class);
-        // $this->app->bind(\Statamic\Fieldtypes\Entries::class, Entries::class);
-
         $this->removeStaticCachingIfNecessary();
     }
 

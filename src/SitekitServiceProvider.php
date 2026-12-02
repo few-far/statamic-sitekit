@@ -14,10 +14,7 @@ class SitekitServiceProvider extends ServiceProvider
     public function register()
     {
         $this->registerConfig();
-
-        $this->app->booting(function () {
-            $this->registerServiceProviders();
-        });
+        $this->registerServiceProviders();
     }
 
     public function registerConfig()
